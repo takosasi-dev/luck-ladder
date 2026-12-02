@@ -140,9 +140,9 @@ def promo():
     for kind in ("hero", "icon"):
         sc = K.hero_scene(kind, accent=C_BRASS)
         if kind == "hero":
-            promo_card("c1", (-0.5, 0.5, 1.05), -14, "", "", s=0.115, back=True)
-            promo_card("c2", (0.45, 0.2, 1.1), 0, "7", "heart", s=0.115)
-            promo_card("c3", (1.4, 0.0, 1.2), 12, "Q", "spade", s=0.115)
+            promo_card("c1", (-0.38, 0.5, 1.05), -14, "", "", s=0.115, back=True)
+            promo_card("c2", (0.55, 0.2, 1.1), 0, "7", "heart", s=0.115)
+            promo_card("c3", (1.48, 0.0, 1.2), 12, "Q", "spade", s=0.115)
             for k, (x, y, c) in enumerate(((-0.75, -0.7, C_BRASS), (-0.5, -0.95, C_RED), (1.85, -0.8, "#2f6e5e"))):
                 for h in range(3 - k % 2):
                     chip(f"ch{k}_{h}", (x, y, h * 0.095), c)

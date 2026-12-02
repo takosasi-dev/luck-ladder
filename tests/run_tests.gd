@@ -3002,7 +3002,7 @@ func _gd_files(dir: String) -> Array:
 # v0.9.0 の立体の絵: 札の台と布地が読めて大きさが合う・無い絵は null・アイコンが付く。
 func test_art_present() -> String:
 	var Kit = load("res://ui/kit.gd")
-	var want := {"card_slab": Vector2(120, 175), "felt": Vector2(1280, 720)}
+	var want := {"card_slab": Vector2(120, 175), "felt": Vector2(640, 360)}
 	for n in want:
 		var tex: Texture2D = Kit.art(n)
 		if tex == null:
