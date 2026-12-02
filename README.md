@@ -1,14 +1,18 @@
 # LuckLadder
 
+![LuckLadder。緑の布地の上に、裏向きの札と、赤い 7 とハートの札・黒い Q とスペードの札が立って並び、手前に金・赤・緑のチップが積んである](docs/hero.png)
+
 ブラウザで開くだけで遊べる、トランプのハイ&ロー。次の札が今の札より大きいか、小さいか、同じ数字かを当てて、当てた点を「確保」するまで積み上げます。同じ札で、ブラックジャック・ビデオポーカー・トライピークスも遊べます。
 
 **▶ 開く: https://takosasi-dev.github.io/luck-ladder/** (インストール不要)
 
 ![「今日の山札」を遊んでいる様子。札をめくって当て、貯まったポットを確保する](docs/demo.gif)
 
+![v0.9.0 のプレイ画面。左に倍率の梯子、真ん中に厚みと影のある裏向きの山札とクラブの A、右に HIGH・同じ・確保・LOW のボタン](docs/play.png)
+
 **説明書(PDF、4 ページ): [docs/LuckLadder-manual.pdf](docs/LuckLadder-manual.pdf)** — 画面の見方、ルール、対戦のつなぎ方、うまくいかないとき。初めて遊ぶ人に渡す用です。
 
-> **v0.8.0(開発中)。** 1 人用(ひとりで遊ぶ・今日の山札・振り返り・挑戦状・実績・記録・コレクション)と、ブラックジャック・ポーカー(ダブルアップつき)・トライピークスを遊べます。対戦(2〜4 人)は試験中で、つながらない回線があります。調整値は、まだ人に遊んでもらって決めた値ではありません。変更の履歴は [CHANGELOG.md](CHANGELOG.md) にあります。
+> **v0.9.0(開発中)。** 札の厚みと影・布地の凹凸を Blender で作った立体の絵にしました(札の数字・マーク・裏の模様は今までどおりコードで描きます。上の GIF は v0.5.0 の時の物です)。 1 人用(ひとりで遊ぶ・今日の山札・振り返り・挑戦状・実績・記録・コレクション)と、ブラックジャック・ポーカー(ダブルアップつき)・トライピークスを遊べます。対戦(2〜4 人)は試験中で、つながらない回線があります。調整値は、まだ人に遊んでもらって決めた値ではありません。変更の履歴は [CHANGELOG.md](CHANGELOG.md) にあります。
 
 - エンジン: Godot 4.7.2(GDScript、Compatibility レンダラー、Web 書き出し)
 - 対応(予定): デスクトップの Chrome・Edge・Firefox、スマホの Chrome(Android)・Safari(iOS)。スマホの実機で確かめたのは、iPhone の Safari での対戦だけです
@@ -163,6 +167,15 @@ godot --headless --export-release "Web" build/web/index.html
 ```
 python tools/gen_sfx.py
 python tools/gen_bgm.py
+```
+
+立体の絵(札の台と厚み・布地の凹凸・アイコン・README の見出し)は Blender 4.2 LTS と Pillow で作り直せます。
+
+```
+blender --background --factory-startup --python tools/art/render.py -- build/art all
+python tools/art/pack.py build/art
+# README の見出しとアイコンも組む時は、共通の道具 blendkit の hero.py の場所を渡す
+python tools/art/pack.py build/art --hero <blendkit の hero.py>
 ```
 
 ## ライセンス

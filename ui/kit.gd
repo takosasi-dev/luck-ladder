@@ -207,3 +207,40 @@ static func text_box(text: String, editable: bool, hint: String = "") -> TextEdi
 
 
 # 3 桁ごとの区切りは core/share_text.gd の group を使う(数の書式を 2 か所に書かない)。
+
+
+# 立体の絵(v0.9.0。Blender で tools/art/render.py → pack.py が assets/art/ に置く)。無ければ null で、今までの描き方のまま。
+static var _art := {}
+static var _slab: StyleBoxTexture = null
+# 立体の札が落とす影(左上からの光なので右下へずらす)と、札の厚み(下の縁に見える紙の重なり)
+const ART_SHADOW := Color(0, 0, 0, 0.38)
+const ART_SHADOW_OFF := Vector2(5, 7)
+const SLAB_THICK := 5.0
+
+
+static func art(name: String) -> Texture2D:
+	if not _art.has(name):
+		var p := "res://assets/art/%s.png" % name
+		_art[name] = load(p) if ResourceLoader.exists(p) else null
+	return _art[name]
+
+
+# 札の台(角の丸い板と下の厚み、九分割で伸ばす)と右下の影を r の下に描く。絵が無ければ false(呼ぶ側が前の描き方をする)。
+# 数字・マーク・裏の模様は、呼ぶ側がこの上に描く。
+static func draw_card_slab(ci: CanvasItem, r: Rect2, alpha: float = 1.0) -> bool:
+	var tex := art("card_slab")
+	if tex == null:
+		return false
+	if _slab == null:
+		_slab = StyleBoxTexture.new()
+		_slab.texture = tex
+		_slab.texture_margin_left = 16
+		_slab.texture_margin_right = 16
+		_slab.texture_margin_top = 16
+		_slab.texture_margin_bottom = 16 + SLAB_THICK
+	var body := Rect2(r.position, r.size + Vector2(0, SLAB_THICK))
+	_slab.modulate_color = Color(ART_SHADOW, ART_SHADOW.a * alpha)
+	ci.draw_style_box(_slab, Rect2(body.position + ART_SHADOW_OFF, body.size))
+	_slab.modulate_color = Color(1, 1, 1, alpha)
+	ci.draw_style_box(_slab, body)
+	return true

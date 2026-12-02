@@ -94,9 +94,10 @@ func shine(tw: Tween, sec: float) -> void:
 
 func _draw() -> void:
 	var r := Rect2(Vector2.ZERO, size)
-	if _base == null:
-		_base = Kit.box(T.CARD_BOTTOM, T.R_CARD, Color(0, 0, 0, 0), 0, true)
-	draw_style_box(_base, r)
+	if not Kit.draw_card_slab(self, r):  # 立体の札の台と厚みと影(v0.9.0)。無ければ前の平らな台
+		if _base == null:
+			_base = Kit.box(T.CARD_BOTTOM, T.R_CARD, Color(0, 0, 0, 0), 0, true)
+		draw_style_box(_base, r)
 	if face_up and card >= 0:
 		_draw_face(r)
 	else:

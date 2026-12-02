@@ -49,6 +49,7 @@ var bridge
 var session
 var bg_shader: ColorRect
 var bg_plain: ColorRect
+var bg_felt: TextureRect  # 布地の凹凸(v0.9.0。立体の絵を掛け合わせで重ねる。絵が無ければ作らない)
 var bg_gradient: Gradient
 var stage: Control
 var screen: Control
@@ -121,6 +122,17 @@ func _build_background() -> void:
 	m.shader = load("res://shaders/table_bg.gdshader")
 	bg_shader.material = m
 	add_child(bg_shader)
+	var felt := Kit.art("felt")
+	if felt != null:
+		bg_felt = TextureRect.new()
+		bg_felt.texture = felt
+		bg_felt.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		bg_felt.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		bg_felt.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var mul := CanvasItemMaterial.new()
+		mul.blend_mode = CanvasItemMaterial.BLEND_MODE_MUL
+		bg_felt.material = mul
+		add_child(bg_felt)
 
 
 # 保存してある設定を、見た目の値・音量・背景に写す。設定やコレクションを変えるたびに呼ぶ。
@@ -130,6 +142,8 @@ func apply_settings() -> void:
 	sfx.set_volume(int(st["sfx_volume"]))
 	bgm.set_volume(int(st["bgm_volume"]))
 	bg_shader.visible = not T.lite
+	if bg_felt != null:
+		bg_felt.visible = not T.lite
 	bg_plain.visible = T.lite
 	bg_plain.color = T.BG_FELT
 	bg_gradient.set_color(0, Color(T.BG_DEEP, 0.0))
@@ -151,7 +165,9 @@ func _on_window_resized() -> void:
 	stage.position = ((full - base) / 2).floor()
 	stage.size = base
 	view = Rect2(-stage.position, full)
-	for b in [bg_shader, bg_plain]:
+	for b in [bg_shader, bg_plain, bg_felt]:
+		if b == null:
+			continue
 		b.position = Vector2.ZERO
 		b.size = full
 	bg_shader.material.set_shader_parameter("px_size", full)

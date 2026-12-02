@@ -2997,3 +2997,20 @@ func _gd_files(dir: String) -> Array:
 	for sub in d.get_directories():
 		out.append_array(_gd_files(dir.path_join(sub)))
 	return out
+
+
+# v0.9.0 の立体の絵: 札の台と布地が読めて大きさが合う・無い絵は null・アイコンが付く。
+func test_art_present() -> String:
+	var Kit = load("res://ui/kit.gd")
+	var want := {"card_slab": Vector2(120, 175), "felt": Vector2(1280, 720)}
+	for n in want:
+		var tex: Texture2D = Kit.art(n)
+		if tex == null:
+			return "missing art " + n
+		if tex.get_size() != want[n]:
+			return "%s size %s" % [n, tex.get_size()]
+	if Kit.art("no-such-art") != null:
+		return "missing art must be null"
+	if ProjectSettings.get_setting("application/config/icon") != "res://assets/art/icon.png":
+		return "icon not set"
+	return ""

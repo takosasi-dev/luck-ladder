@@ -25,7 +25,8 @@ func _draw() -> void:
 	if layers == 0:
 		Kit.draw_outline(self, r, T.R_CARD, Color(T.IVORY, 0.3), 2)
 		return
-	draw_style_box(Kit.box(T.IVORY, T.R_CARD, Color(0, 0, 0, 0), 0, true), r)
+	if not Kit.draw_card_slab(self, r):  # 立体の札の台(v0.9.0)。上の札は左上へずれるので、下の札の厚みが見える
+		draw_style_box(Kit.box(T.IVORY, T.R_CARD, Color(0, 0, 0, 0), 0, true), r)
 	# 下の札から描く。いちばん上の札がずれ 0
 	for k in range(layers - 1, -1, -1):
 		CardBack.draw(self, Rect2(Vector2(-3, -3) * k, size))
